@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhaar Linkage: Real-Life DBT Example</title>
+    <!-- Load Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS using the Crypto Fever Theme Palette -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        /* User-Defined Crypto Palette */
+        :root {
+            --dark-charcoal: #212121;     /* Primary Dark BG */
+            --rich-green: #00C853;        /* Success/Primary Action Color */
+            --neon-gold: #FFD700;         /* Highlight, Accent */
+            --slate-bg: #2b2b2b;          /* Card/Section Background */
+            --high-contrast-text: #FFFFFF; /* Pure White Text */
+            --light-text: #CCCCCC;        /* Secondary/Muted Text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-charcoal);
+            color: var(--high-contrast-text);
+        }
+
+        /* Utility classes for theme colors */
+        .bg-card { background-color: var(--slate-bg); }
+        .text-main-accent { color: var(--rich-green); }
+        .text-highlight { color: var(--neon-gold); }
+        .border-main-accent { border-color: var(--rich-green); }
+        .text-muted-light { color: var(--light-text); }
+        
+        /* Custom Shadow for the Card container */
+        .card-shadow {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--slate-bg);
+        }
+        
+        /* Button for back/navigation */
+        .btn-back {
+            background-color: var(--rich-green);
+            color: var(--dark-charcoal);
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+        .btn-back:hover {
+            background-color: var(--neon-gold);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Main Content Card -->
+        <div class="bg-card p-6 md:p-10 rounded-xl card-shadow">
+            
+            <!-- Navigation Button -->
+            <button onclick="history.back()" class="btn-back mb-6">
+                &larr; Back
+            </button>
+
+            <!-- Main Title -->
+            <header class="mb-8 pb-4 border-b border-main-accent">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-highlight mb-2">
+                    Aadhaar Linkage for Subsidy Transfer
+                </h1>
+                <p class="text-xl font-medium text-main-accent">
+                    Real-Life Example: Direct Benefit Transfer (DBT)
+                </p>
+                <p class="text-muted-light mt-2">
+                    DBT aims to eliminate leakage and ensure subsidies reach beneficiaries directly.
+                </p>
+            </header>
+
+            <!-- Scenario Section -->
+            <section class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">
+                    <span class="text-main-accent">//</span> Scenario: The LPG Gas Subsidy (PAHAL Scheme)
+                </h2>
+                <p class="text-muted-light mb-4">
+                    Imagine a citizen named <strong class="text-highlight">Ravi</strong> who is eligible to receive a government subsidy on his domestic cooking gas (LPG) cylinder.
+                </p>
+            </section>
+
+            <!-- Steps Container -->
+            <div class="space-y-8">
+                
+                <!-- 1. The Need for Linking -->
+                <div class="p-4 rounded-lg border-l-4 border-neon-gold bg-dark-charcoal/50">
+                    <h3 class="text-xl font-semibold text-highlight mb-3">1. The Need for Linking</h3>
+                    <p class="text-muted-light">
+                        Before Aadhaar linkage, the subsidy was often given upfront to the distributor. This system was prone to fraud, where distributors might divert subsidized cylinders to the black market using fake customer records. The **linkage provides verifiable proof of consumption**.
+                    </p>
+                </div>
+
+                <!-- 2. The Linkage Process -->
+                <div class="p-4 rounded-lg border-l-4 border-main-accent bg-dark-charcoal/50">
+                    <h3 class="text-xl font-semibold text-main-accent mb-3">2. The Linkage Process</h3>
+                    <p class="text-muted-light mb-3">
+                        Ravi performs two key linkages to ensure the subsidy reaches him:
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-white">
+                        <li class="pl-2">
+                            <strong class="text-highlight">Aadhaar to Bank Account (Aadhaar Seeding):</strong> Ravi links his 12-digit Aadhaar number to his savings bank account. This makes his account **Aadhaar-verified and ready to receive government payments** via the NPCI Mapper.
+                        </li>
+                        <li class="pl-2">
+                            <strong class="text-highlight">Aadhaar to LPG Connection:</strong> Ravi links the same Aadhaar number to his unique LPG consumer number with his gas agency.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 3. The Direct Benefit Transfer (DBT) -->
+                <div class="p-4 rounded-lg border-l-4 border-neon-gold bg-dark-charcoal/50">
+                    <h3 class="text-xl font-semibold text-highlight mb-3">3. The Direct Benefit Transfer (DBT)</h3>
+                    <p class="text-muted-light mb-3">
+                        When Ravi purchases a new LPG cylinder, the funds are routed digitally:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-2 text-white font-medium">
+                        <li class="pl-2">He pays the full market price for the cylinder to the distributor.</li>
+                        <li class="pl-2">The government verifies his Aadhaar number, confirms the purchase, and determines the subsidy amount (say, <strong class="text-main-accent">₹200</strong>).</li>
+                        <li class="pl-2">The subsidy amount is **instantly and directly credited** <strong class="text-main-accent">from the government to Ravi's Aadhaar-linked bank account</strong> (DBT).</li>
+                    </ol>
+                </div>
+
+            </div>
+            
+            <hr class="my-8 border-slate-bg">
+
+            <!-- Real-World Impact -->
+            <section>
+                <h3 class="text-2xl font-bold mb-4 text-white"><span class="text-main-accent">///</span> The Real-World Impact</h3>
+                <div class="space-y-4 text-muted-light">
+                    <ul class="list-disc list-inside space-y-3">
+                        <li class="pl-2">
+                            <strong class="text-highlight">Proof of Identity:</strong> Only Ravi, a verified citizen, can receive the subsidy (eliminating duplicate accounts and ghost beneficiaries).
+                        </li>
+                        <li class="pl-2">
+                            <strong class="text-highlight">Proof of Life:</strong> Regular transactions using the linked account can also serve as a check that the beneficiary is alive and active.
+                        </li>
+                        <li class="pl-2">
+                            <strong class="text-highlight">No Intermediaries:</strong> The money goes straight from the government treasury into Ravi's account, reducing the chances of middlemen or corrupt practices diverting the funds. This makes the delivery of welfare schemes <strong class="text-main-accent">more efficient and transparent</strong>.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>

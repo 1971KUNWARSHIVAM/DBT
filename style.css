@@ -1,0 +1,14 @@
+root {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .text-gradient {
+            /* Defines the text gradient effect */
+            background-image: linear-gradient(to right, #198754, #0dcaf0); /* Bootstrap success and info colors */
+            
+        }
+        .shadow-custom {
+            /* Custom shadow to replace Tailwind's depth effect */
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+    

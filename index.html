@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">DBT Scholarship Readiness Check</title>
+    <!-- Load Bootstrap 5 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Embedded Custom CSS for Crypto Fever Theme -->
+    <style>
+        /* Setting the default font to Inter (or system sans-serif fallback) */
+        :root {
+            font-family: 'Inter', sans-serif;
+            /* User-Defined Crypto Palette */
+            --dark-charcoal: #212121;
+            /* Primary Dark BG, Main Border */
+            --rich-green: #00C853;
+            /* Success/Primary Action Color, Text on Light BG */
+            --neon-gold: #FFD700;
+            /* Highlight, Separator, Gradient Accent */
+
+            /* Derived Colors for Theme Structure */
+            --slate-bg: #2b2b2b;
+            /* Card/Section Background (Subtly Lighter than Charcoal) */
+            --light-text: #CCCCCC;
+            /* Secondary/Muted Text */
+            --high-contrast-text: #FFFFFF;
+            /* Pure White for maximum readability on dark BG */
+        }
+
+        /* Base Body and Text Styling for Crypto Fever Theme */
+        body {
+            background-color: var(--dark-charcoal) !important;
+            color: var(--high-contrast-text);
+            /* White text on dark BG */
+        }
+
+        /* Utility overrides */
+        .text-dark {
+            color: var(--rich-green) !important;
+        }
+
+        /* Use rich-green as the primary accent text color */
+        .text-muted,
+        .text-secondary {
+            color: var(--light-text) !important;
+        }
+
+        .bg-light-gray {
+            background-color: var(--slate-bg) !important;
+        }
+
+        /* Remove gradient and apply Neon Gold for the main emphasis */
+        .text-gradient {
+            background-image: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: unset;
+            color: var(--neon-gold) !important;
+            font-weight: 900;
+        }
+
+        /* Custom Shadow and Hover Animation for Cards */
+        .shadow-custom {
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            /* Darker shadow for dark theme */
+            transition: all 0.3s ease;
+            border-radius: 0.75rem;
+            background-color: var(--slate-bg) !important;
+            border-color: var(--dark-charcoal) !important;
+        }
+
+        .shadow-custom:hover {
+            transform: translateY(-3px) scale(1.005);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6) !important;
+        }
+
+        /* Distinction Cards Styling */
+        .bg-linked-subtle {
+            border-color: var(--light-text) !important;
+        }
+
+        .bg-seeded-subtle {
+            border-color: var(--rich-green) !important;
+        }
+
+        /* Success border is rich green */
+
+        /* Styling for the Logo Placeholder */
+        .logo-placeholder {
+            width: 32px;
+            height: 32px;
+            background-color: var(--neon-gold);
+            /* Gold circle on dark nav */
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        /* --- NAVIGATION & HEADER STYLES --- */
+        .navbar {
+            background-color: var(--dark-charcoal) !important;
+            border-bottom: 2px solid var(--neon-gold);
+            /* Neon Gold separator */
+        }
+
+        .navbar .nav-link,
+        .navbar .navbar-brand span {
+            color: var(--high-contrast-text) !important;
+            /* White text */
+            transition: color 0.2s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .active {
+            color: var(--rich-green) !important;
+            /* Rich Green hover/active */
+        }
+
+        /* Hamburger Button (High Contrast) */
+        .navbar-toggler {
+            border: 2px solid var(--rich-green) !important;
+            background-color: var(--dark-charcoal) !important;
+            border-radius: 0.5rem;
+            margin-left: 10px;
+            /* Space between toggler and language buttons on mobile */
+        }
+
+        .navbar-toggler-icon {
+            /* White icon for visibility on dark background */
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3csvg%3e") !important;
+        }
+
+        /* Secondary Navigation Button (Check DBT Status - Rich Green) */
+        .navbar .btn-outline-light {
+            color: var(--dark-charcoal) !important;
+            /* Dark text on green */
+            border-color: var(--rich-green) !important;
+            background-color: var(--rich-green);
+            /* Rich Green solid button */
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+            font-weight: 700;
+        }
+
+        .navbar .btn-outline-light:hover {
+            background-color: var(--neon-gold) !important;
+            color: var(--dark-charcoal) !important;
+            border-color: var(--neon-gold) !important;
+        }
+
+
+        /* --- PRIMARY ACTION BUTTON STYLE (Rich Green) --- */
+        .btn-primary-action {
+            background-color: var(--rich-green) !important;
+            color: var(--dark-charcoal) !important;
+            /* Dark text on green button */
+            border: 2px solid var(--rich-green);
+            font-size: 1.1rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 200, 83, 0.5);
+            /* Green glow shadow */
+            font-weight: 700;
+        }
+
+        .btn-primary-action:hover {
+            /* Neon Gold Hover Effect */
+            background-color: var(--neon-gold) !important;
+            color: var(--dark-charcoal) !important;
+            border-color: var(--neon-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(255, 215, 0, 0.4);
+            /* Gold glow shadow */
+        }
+
+        .btn-primary-action:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- SMALL BUTTON STYLES (Example Buttons) --- */
+
+        /* 1. Linked Example (Outline Neon Gold) */
+        .btn-sm-outline {
+            color: var(--neon-gold);
+            border: 2px solid var(--neon-gold);
+            background-color: transparent;
+            transition: all 0.2s;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-sm-outline:hover {
+            /* Solid Neon Gold Hover */
+            color: var(--dark-charcoal);
+            background-color: var(--neon-gold);
+            box-shadow: 0 2px 4px rgba(255, 215, 0, 0.3);
+        }
+
+        /* 2. Seeded Example (Solid Rich Green) */
+        .btn-sm-solid {
+            background-color: var(--rich-green) !important;
+            color: var(--dark-charcoal) !important;
+            border: 2px solid var(--rich-green);
+            transition: all 0.2s ease;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-sm-solid:hover {
+            /* Lightened Hover (Neon Gold) */
+            background-color: var(--neon-gold) !important;
+            color: var(--dark-charcoal) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Language Buttons (Always on the Navbar, outside collapse) */
+        .lang-button {
+            padding: 0.3rem 0.5rem;
+            margin-left: 0.3rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            color: var(--high-contrast-text);
+            background-color: var(--slate-bg);
+            /* Use card BG for buttons */
+            border: 1px solid var(--neon-gold);
+            /* Neon gold border */
+            font-size: 0.8rem;
+            font-weight: 600;
+            user-select: none;
+            white-space: nowrap;
+            /* Prevent language names from wrapping */
+        }
+
+        .lang-button:hover,
+        .lang-button.active {
+            background-color: var(--neon-gold);
+            color: var(--dark-charcoal);
+            /* Dark text on gold */
+            border-color: var(--neon-gold);
+        }
+
+        .lang-button.active {
+            /* Rich Green for active state */
+            background-color: var(--rich-green);
+            color: var(--dark-charcoal);
+            border-color: var(--rich-green);
+        }
+
+
+        /* Status Message Box (Rich Green) */
+        #statusMessage {
+            background-color: var(--rich-green) !important;
+            color: var(--dark-charcoal) !important;
+        }
+
+        /* Border styling for steps */
+        /* Step 1 & 3: Primary Accent (Rich Green) */
+        .border-primary-black {
+            border-color: var(--rich-green) !important;
+        }
+
+        /* Step 2: Secondary Accent (Neon Gold) */
+        .border-dark-gray {
+            border-color: var(--neon-gold) !important;
+        }
+
+        /* --- Animation Styles for a dynamic feel --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Initial state of animated elements */
+        .animated-section {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="min-vh-100" onload="changeLanguage('en')">
+
+    <!-- Official Header and Navigation Bar (Fixed to Top) -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+        <!-- Container uses standard Bootstrap center alignment for fluid layout -->
+        <div class="container-fluid" style="max-width: 1000px;">
+
+            <!-- Logo Placeholder and Ministry Name (Always on the left) -->
+            <a class="navbar-brand d-flex align-items-center me-auto" href="#">
+                <div class="logo-placeholder">
+                    <img src="logo.png" alt="Logo" style="width:100%; height:auto;">
+                </div>
+                <div class="d-flex flex-column lh-sm">
+                    <span class="fw-bold text-white" id="ministry-title">Ministry of Social Justice and
+                        Empowerment</span>
+                    <small class="text-secondary opacity-75" style="font-size: 0.75rem;" id="ministry-subtitle">SCD-V
+                        Division</small>
+                </div>
+            </a>
+
+            <!-- START: Language Buttons (Always Visible on devices >= small (sm), hidden on extra small mobile for space) -->
+            <div class="d-none d-sm-flex justify-content-end align-items-center">
+                <span class="lang-button active" id="lang-en" onclick="changeLanguage('en')">English</span>
+                <span class="lang-button" id="lang-hi" onclick="changeLanguage('hi')">हिंदी</span>
+                <span class="lang-button" id="lang-bn" onclick="changeLanguage('bn')">বাংলা</span>
+            </div>
+            <!-- END: Language Buttons -->
+
+            <!-- Toggler for Mobile (Needs margin-left for separation) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Links (Collapsible) -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- ms-auto pushes all content to the right -->
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <!-- Main Nav Links -->
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" id="nav-home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#knowMoreSection" id="nav-know-more">Know More</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en"
+                            target="_blank" id="nav-download-aadhar">Download Aadhaar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contactSection" id="nav-contact-us">Contact Us</a>
+                    </li>
+
+                    <!-- Secondary DBT Button (Inside collapse, next to links on desktop) -->
+                    <li class="nav-item my-1 my-lg-0 ms-lg-2">
+                        <a href="https://base.npci.org.in/base/mapperStatus" target="_blank"
+                            class="btn btn-sm btn-outline-light fw-bold w-100" id="nav-check-dbt">
+                            Check Status on Official NPCI Portal
+                        </a>
+                    </li>
+
+                    <!-- NOTE: Language Buttons are removed from here as per user request to be outside the menu -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container-fluid py-4 py-md-5" style="max-width: 900px;">
+
+        <!-- Example Message Box (Hidden by default, appears on button click) -->
+        <div id="exampleMessage" class="d-none alert fade" role="alert">
+            <strong id="exampleTitle" class="me-2"></strong> <span id="exampleContent"></span>
+            <button type="button" class="btn-close" onclick="closeExampleMessage()" aria-label="Close"></button>
+        </div>
+
+        <!-- Header Section (Animated) -->
+        <header class="text-center mb-5 mt-3 animated-section" style="animation-delay: 0.1s;">
+            <h1 class="display-5 fw-bold mb-3" id="header-h1">
+                Get Your Scholarship! <span class="text-gradient" id="header-h1-gradient">Check Your DBT Status</span>
+            </h1>
+            <p class="lead text-muted" id="header-p">
+                Understanding the distinction is a <strong>mandate</strong> for timely scholarship disbursement.
+            </p>
+        </header>
+
+        <!-- The Core Problem Explained - Visual Comparison (Animated) -->
+        <section class="mb-5 p-4 bg-light-gray rounded-3 shadow-custom animated-section" id="knowMoreSection"
+            style="animation-delay: 0.3s;">
+            <h2 class="fs-4 fw-bold mb-4 text-dark border-bottom pb-2 border-mid-gray" id="know-more-h2">What is the
+                distinction?</h2>
+
+            <div class="d-flex flex-column flex-md-row gap-4">
+
+                <!-- Linked Account Card (Outline Contrast) -->
+                <div class="p-4 bg-linked-subtle border border-2 rounded-3 flex-fill shadow-custom">
+                    <div class="d-flex align-items-center mb-3">
+                        <!-- Icon for linking/association (Neon Gold) -->
+                        <svg class="me-3" width="32" height="32" fill="none" stroke="var(--neon-gold)"
+                            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        <h3 class="fs-5 fw-semibold color-contrast" id="linked-h3">Aadhaar-Linked</h3>
+                    </div>
+                    <p class="text-secondary" id="linked-p1">
+                        This means your Aadhaar ID is merely <strong>associated</strong> with your account (often for
+                        KYC purposes).
+                    </p>
+                    <p class="mt-2 fw-bold color-contrast" id="linked-p2">
+                        <span class="fs-4" style="color: var(--neon-gold);">❌</span> <strong>DOES NOT</strong> make you
+                        eligible for scholarship DBT payments.
+                    </p>
+
+                    <!-- BUTTON for Real-Life Example (Outline Button) -->
+                    <a href="allink.html" class="btn btn-sm mt-3 btn-sm-outline" id="linked-btn">
+                        Real-Life Example Of Aadhaar Linkage
+                    </a>
+                </div>
+
+                <!-- Seeded Account (Solid Contrast - Rich Green) -->
+                <div class="p-4 bg-seeded-subtle border border-2 rounded-3 flex-fill shadow-custom">
+                    <div class="d-flex align-items-center mb-3">
+                        <!-- Icon for successful seeding/completion (Rich Green) -->
+                        <svg class="me-3" width="32" height="32" fill="none" stroke="var(--rich-green)"
+                            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 002 12c0 2.514.86 4.88 2.37 6.757l.11.129H5V18h13l.034.039a11.996 11.996 0 002.66-3.877c.433-.94.67-1.936.71-2.962.03-.79.02-1.579-.03-2.367z">
+                            </path>
+                        </svg>
+                        <h3 class="fs-5 fw-semibold color-contrast" id="seeded-h3">Aadhaar-Seeded (DBT-Enabled)</h3>
+                    </div>
+                    <p class="text-secondary" id="seeded-p1">
+                        This means your Aadhaar ID is mapped to your account via the <strong>NPCI Mapper</strong> and is
+                        designated for government transfers.
+                    </p>
+                    <p class="mt-2 fw-bold color-contrast" id="seeded-p2">
+                        <span class="fs-4" style="color: var(--rich-green);">✅</span> <strong>MANDATORY</strong> for
+                        receiving Pre/Post-Matric scholarships through DBT.
+                    </p>
+
+                    <!-- BUTTON for Real-Life Example (Solid Black Button) -->
+                    <a href="dbt.html" class="btn btn-sm mt-3 btn-sm-solid" id="seeded-btn">
+                        Real-Life Example Of DBT
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Steps Section (Animated) -->
+        <section class="mb-5 animated-section" style="animation-delay: 0.5s;">
+            <h2 class="fs-3 fw-bold mb-4 text-dark text-center" id="steps-h2">3 Official Steps to Secure Your Payment
+            </h2>
+
+            <div class="row g-4">
+                <!-- Step 1: Check Status (Rich Green Accent) -->
+                <div class="col-12">
+                    <div
+                        class="d-flex align-items-start bg-light-gray p-4 rounded-3 shadow-custom border-start border-5 border-primary-black">
+                        <span class="fs-2 fw-bolder text-dark me-3">1</span>
+                        <div>
+                            <h3 class="fs-5 fw-semibold mb-2" id="step1-h3">Check Your Aadhaar-Seeding Status</h3>
+                            <p class="text-secondary mb-3" id="step1-p1">
+                                Verify the status on the official portal to ensure your current account is designated in
+                                the NPCI Mapper. Login via aadhar on "https://base.npci.org.in/base/mapperStatus" or
+                            </p>
+                            <!-- Primary Action Button (Rich Green with Neon Gold Hover) -->
+                            <a href="https://base.npci.org.in/base/homepage" target="_blank"
+                                class="btn btn-primary-action fw-bold" id="step1-btn">
+                                Check Status on Official NPCI Portal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Confirmation Message/Loading Message -->
+                <div class="col-12">
+                    <div id="statusMessage" class="d-none p-3 rounded-3 text-center fw-semibold">
+                        You will be redirected to the official NPCI (UIDAI) portal. Please have your Aadhaar number and
+                        registered mobile phone ready.
+                    </div>
+                </div>
+
+                <!-- Step 2: What if it's NOT Seeded? (Neon Gold Accent) -->
+                <div class="col-12">
+                    <div
+                        class="d-flex align-items-start bg-light-gray p-4 rounded-3 shadow-custom border-start border-5 border-dark-gray">
+                        <span class="fs-2 fw-bolder text-dark me-3" style="color: var(--neon-gold) !important;">2</span>
+                        <div>
+                            <h3 class="fs-5 fw-semibold mb-2" id="step2-h3">If Status is 'Not Seeded' or 'Linked to
+                                Wrong Account'</h3>
+                            <p class="text-secondary" id="step2-p1">
+                                Immediate action is required. You must submit a seeding request at your chosen bank
+                                branch.
+                            </p>
+                            <ul class="list-unstyled mt-3 ps-3 text-secondary">
+                                <li id="step2-li1"><span class="fw-semibold text-dark" id="step2-li1-span">Visit your
+                                        Bank Branch:</span> Go to the bank where your scholarship account is held.</li>
+                                <li id="step2-li2"><span class="fw-semibold text-dark" id="step2-li2-span">Submit a
+                                        Seeding Request:</span> Explicitly ask the bank official to <strong>'seed my
+                                        Aadhaar for DBT.'</strong></li>
+                                <li id="step2-li3"><span class="fw-semibold text-dark" id="step2-li3-span">Documents
+                                        Needed:</span> Your Aadhaar Card, Passbook, and the bank's seeding application
+                                    form.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Follow Up (Rich Green Accent) -->
+                <div class="col-12">
+                    <div
+                        class="d-flex align-items-start bg-light-gray p-4 rounded-3 shadow-custom border-start border-5 border-primary-black">
+                        <span class="fs-2 fw-bolder text-dark me-3">3</span>
+                        <div>
+                            <h3 class="fs-5 fw-semibold mb-2" id="step3-h3">Follow Up and Re-Verification</h3>
+                            <p class="text-secondary" id="step3-p1">
+                                After submitting the request, allow 5-7 working days. Follow up with your bank and
+                                re-check your status on the official portal.
+                            </p>
+                            <p class="mt-2 small text-dark fw-bold" id="step3-p2">
+                                Confirmation is complete when the portal shows your correct account as 'Seeded.'
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awareness Measures & Footer (Contact Information) (Animated) -->
+        <section class="text-center p-4 rounded-3 border-top border-2 border-primary-black animated-section"
+            id="contactSection" style="animation-delay: 0.7s;">
+            <h2 class="fs-5 fw-bold mb-3 text-dark" id="footer-h2">Contact Information & Digital Inclusion</h2>
+            <p class="text-secondary mb-4" id="footer-p1">
+                This message is being amplified through Gram Panchayats, School Committees, and Parent-Teacher
+                Association meetings to ensure <strong>zero delays</strong> in scholarship payments.
+            </p>
+            <div class="row justify-content-center mb-3">
+                <div class="col-md-6">
+                    <p class="mb-1 text-dark fw-semibold" id="footer-p2-span">Nodal Officer, SCD-V Division</p>
+                    <p class="small text-muted mb-0">Email: support.scd-v@gov.in</p>
+                    <p class="small text-muted mb-0">Helpline: 1800-XXX-XXXX</p>
+                </div>
+            </div>
+            <div class="text-muted small" id="footer-p3">
+                Implemented by SCD-V Division, DoSJE | Government of India Initiative.
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bootstrap JS Bundle (CORRECTED CDN LINK) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <!-- JavaScript Logic & Translations -->
+    <script>
+        const translations = {
+            'en': {
+                'page-title': 'DBT Scholarship Readiness Check',
+                'ministry-title': 'Ministry of Social Justice and Empowerment',
+                'ministry-subtitle': 'SCD-V Division',
+                'nav-home': 'Home',
+                'nav-know-more': 'Know More',
+                'nav-download-aadhar': 'Download Aadhaar',
+                'nav-check-dbt': 'Check DBT Status',
+                'nav-contact-us': 'Contact Us',
+                'header-h1': 'Get Your Scholarship!',
+                'header-h1-gradient': 'Check Your DBT Status',
+                'header-p': 'Understanding the distinction is a **mandate** for timely scholarship disbursement.',
+                'know-more-h2': 'What is the distinction?',
+                'linked-h3': 'Aadhaar-Linked',
+                'linked-p1': 'This means your Aadhaar ID is merely **associated** with your account (often for KYC purposes).',
+                'linked-p2': '❌ **DOES NOT** make you eligible for scholarship DBT payments.',
+                'linked-btn': 'Real-Life Example Of Aadhaar Linkage',
+                'seeded-h3': 'Aadhaar-Seeded (DBT-Enabled)',
+                'seeded-p1': 'This means your Aadhaar ID is mapped to your account via the **NPCI Mapper** and is designated for government transfers.',
+                'seeded-p2': '✅ **MANDATORY** for receiving Pre/Post-Matric scholarships through DBT.',
+                'seeded-btn': 'Real-Life Example Of DBT',
+                'steps-h2': '3 Official Steps to Secure Your Payment',
+                'step1-h3': 'Check Your Aadhaar-Seeding Status',
+                'step1-p1': 'Verify the status on the official portal to ensure your current account is designated in the NPCI Mapper.',
+                'step1-btn': 'Check Status on Official NPCI Portal',
+                'step2-h3': "If Status is 'Not Seeded' or 'Linked to Wrong Account'",
+                'step2-p1': 'Immediate action is required. You must submit a seeding request at your chosen bank branch.',
+                'step2-li1': 'Visit your Bank Branch: Go to the bank where your scholarship account is held.',
+                'step2-li1-span': 'Visit your Bank Branch:',
+                'step2-li2': "Submit a Seeding Request: Explicitly ask the bank official to **'seed my Aadhaar for DBT.'**",
+                'step2-li2-span': 'Submit a Seeding Request:',
+                'step2-li3': "Documents Needed: Your Aadhaar Card, Passbook, and the bank's seeding application form.",
+                'step2-li3-span': 'Documents Needed:',
+                'step3-h3': 'Follow Up and Re-Verification',
+                'step3-p1': 'After submitting the request, allow 5-7 working days. Follow up with your bank and re-check your status on the official portal.',
+                'step3-p2': "Confirmation is complete when the portal shows your correct account as 'Seeded.'",
+                'footer-h2': 'Contact Information & Digital Inclusion',
+                'footer-p1': 'This message is being amplified through Gram Panchayats, School Committees, and Parent-Teacher Association meetings to ensure **zero delays** in scholarship payments.',
+                'footer-p2-span': 'Nodal Officer, SCD-V Division',
+                'footer-p3': 'Implemented by SCD-V Division, DoSJE | Government of India Initiative.',
+                'status-message': 'You will be redirected to the official NPCI (UIDAI) portal. Please have your Aadhaar number and registered mobile phone ready.',
+                'example-linked-title': 'Analogy: The School Roster.',
+                'example-linked-content': "Your Aadhaar is like having your name on the school's general student roster. They know you exist, but they don't know *where* to send your specific scholarship delivery (DBT). This is incomplete!",
+                'example-seeded-title': 'Analogy: The Post Office Box.',
+                'example-seeded-content': "Your Aadhaar is like your personal Post Office Box number (NPCI Mapper). When the scholarship is sent, the system uses this number to find the exact box (bank account) for deposit. This is correct!",
+            },
+            'hi': {
+                'page-title': 'डीबीटी छात्रवृत्ति तैयारी जांच',
+                'ministry-title': 'सामाजिक न्याय और अधिकारिता मंत्रालय',
+                'ministry-subtitle': 'एससीडी-वी प्रभाग',
+                'nav-home': 'होम',
+                'nav-know-more': 'अधिक जानें',
+                'nav-download-aadhar': 'आधार डाउनलोड करें',
+                'nav-check-dbt': 'डीबीटी स्थिति जांचें',
+                'nav-contact-us': 'हमसे संपर्क करें',
+                'header-h1': 'अपनी छात्रवृत्ति प्राप्त करें!',
+                'header-h1-gradient': 'अपनी डीबीटी स्थिति जांचें',
+                'header-p': 'अंतर को समझना समय पर छात्रवृत्ति वितरण के लिए **अनिवार्य** है।',
+                'know-more-h2': 'क्या अंतर है?',
+                'linked-h3': 'आधार से जुड़ा हुआ',
+                'linked-p1': 'इसका मतलब है कि आपकी आधार आईडी केवल आपके खाते से **जुड़ी हुई** है (अक्सर केवाईसी उद्देश्यों के लिए)।',
+                'linked-p2': '❌ छात्रवृत्ति डीबीटी भुगतान के लिए आपको पात्र **नहीं** बनाता है।',
+                'linked-btn': 'वास्तविक जीवन का उदाहरण',
+                'seeded-h3': 'आधार-सीडेड (डीबीटी-सक्षम)',
+                'seeded-p1': 'इसका मतलब है कि आपकी आधार आईडी एनपीसीआई मैपर के माध्यम से आपके खाते से मैप की गई है और सरकारी हस्तांतरण के लिए नामित है।',
+                'seeded-p2': '✅ प्री/पोस्ट-मैट्रिक छात्रवृत्ति डीबीटी के माध्यम से प्राप्त करने के लिए **अनिवार्य**।',
+                'seeded-btn': 'वास्तविक जीवन का उदाहरण',
+                'steps-h2': 'अपना भुगतान सुरक्षित करने के लिए 3 आधिकारिक कदम',
+                'step1-h3': 'अपनी आधार-सीडिंग स्थिति जांचें',
+                'step1-p1': 'आधिकारिक पोर्टल पर स्थिति सत्यापित करें ताकि यह सुनिश्चित हो सके कि आपका वर्तमान खाता एनपीसीआई मैपर में नामित है।',
+                'step1-btn': 'आधिकारिक एनपीसीआई पोर्टल पर स्थिति जांचें',
+                'step2-h3': "यदि स्थिति 'सीडेड नहीं' या 'गलत खाते से जुड़ा' है",
+                'step2-p1': 'तत्काल कार्रवाई की आवश्यकता है। आपको अपनी चुनी हुई बैंक शाखा में सीडिंग अनुरोध जमा करना होगा।',
+                'step2-li1': 'अपनी बैंक शाखा जाएं: उस बैंक में जाएं जहां आपका छात्रवृत्ति खाता है।',
+                'step2-li1-span': 'अपनी बैंक शाखा जाएं:',
+                'step2-li2': "एक सीडिंग अनुरोध जमा करें: बैंक अधिकारी से स्पष्ट रूप से **'डीबीटी के लिए मेरा आधार सीड करें'** के लिए कहें।",
+                'step2-li2-span': 'एक सीडिंग अनुरोध जमा करें:',
+                'step2-li3': "आवश्यक दस्तावेज़: आपका आधार कार्ड, पासबुक, और बैंक का सीडिंग आवेदन फॉर्म।",
+                'step2-li3-span': 'आवश्यक दस्तावेज़:',
+                'step3-h3': 'फॉलो अप और पुन: सत्यापन',
+                'step3-p1': 'अनुरोध जमा करने के बाद, 5-7 कार्य दिवसों की अनुमति दें। अपने बैंक से फॉलो अप करें और आधिकारिक पोर्टल पर अपनी स्थिति दोबारा जांचें।',
+                'step3-p2': "पुष्टि तब पूरी होती है जब पोर्टल आपके सही खाते को 'सीडेड' दिखाता है।",
+                'footer-h2': 'संपर्क जानकारी और डिजिटल समावेशन',
+                'footer-p1': 'यह संदेश ग्राम पंचायतों, स्कूल समितियों और अभिभावक-शिक्षक संघ की बैठकों के माध्यम से प्रसारित किया जा रहा है ताकि छात्रवृत्ति भुगतान में **शून्य देरी** सुनिश्चित की जा सके।',
+                'footer-p2-span': 'नोडल अधिकारी, एससीडी-वी प्रभाग',
+                'footer-p3': 'एससीडी-वी प्रभाग, सामाजिक न्याय और अधिकारिता मंत्रालय द्वारा कार्यान्वित | भारत सरकार की पहल।',
+                'status-message': 'आपको आधिकारिक एनपीसीआई (यूआईडीएआई) पोर्टल पर पुनर्निर्देशित किया जाएगा। कृपया अपना आधार नंबर और पंजीकृत मोबाइल फोन तैयार रखें।',
+                'example-linked-title': 'सादृश्य: स्कूल की नामावली।',
+                'example-linked-content': "आपका आधार स्कूल की सामान्य छात्र नामावली में आपका नाम होने जैसा है। उन्हें पता है कि आप मौजूद हैं, लेकिन उन्हें नहीं पता कि आपकी विशिष्ट छात्रवृत्ति डिलीवरी (डीबीटी) कहाँ भेजनी है। यह अधूरा है!",
+                'example-seeded-title': 'सादृश्य: डाकघर का बक्सा।',
+                'example-seeded-content': "आपका आधार आपके व्यक्तिगत डाकघर बक्सा संख्या (एनपीसीआई मैपर) जैसा है। जब छात्रवृत्ति भेजी जाती है, तो सिस्टम जमा करने के लिए सटीक बक्सा (बैंक खाता) खोजने के लिए इस संख्या का उपयोग करता है। यह सही है!",
+            },
+            'bn': {
+                'page-title': 'ডিবিটি বৃত্তি প্রস্তুতি পরীক্ষা',
+                'ministry-title': 'সামাজিক ন্যায় ও ক্ষমতায়ন মন্ত্রক',
+                'ministry-subtitle': 'এসসিডি-ভি বিভাগ',
+                'nav-home': 'হোম',
+                'nav-know-more': 'আরও জানুন',
+                'nav-download-aadhar': 'আধার ডাউনলোড করুন',
+                'nav-check-dbt': 'ডিবিটি স্থিতি পরীক্ষা করুন',
+                'nav-contact-us': 'আমাদের সাথে যোগাযোগ করুন',
+                'header-h1': 'আপনার বৃত্তি পান!',
+                'header-h1-gradient': 'আপনার ডিবিটি স্থিতি পরীক্ষা করুন',
+                'header-p': 'সময়মতো বৃত্তি বিতরণের জন্য এই পার্থক্যটি বোঝা **আবশ্যিক**।',
+                'know-more-h2': 'পার্থক্য কি?',
+                'linked-h3': 'আধার-সংযুক্ত',
+                'linked-p1': 'এর মানে হল আপনার আধার আইডি শুধুমাত্র আপনার অ্যাকাউন্টের সাথে **সম্পর্কিত** (প্রায়শই KYC উদ্দেশ্যে)।',
+                'linked-p2': '❌ বৃত্তি ডিবিটি পেমেন্টের জন্য আপনাকে **যোগ্য করে না**।',
+                'linked-btn': 'বাস্তব জীবনের উদাহরণ',
+                'seeded-h3': 'আধার-সিডেড (ডিবিটি-সক্ষম)',
+                'seeded-p1': 'এর মানে হল আপনার আধার আইডি এনপিসিআই ম্যাপারের মাধ্যমে আপনার অ্যাকাউন্টের সাথে ম্যাপ করা হয়েছে এবং সরকারি স্থানান্তরের জন্য মনোনীত।',
+                'seeded-p2': '✅ প্রি/পোস্ট-ম্যাট্রিক বৃত্তি ডিবিটি-এর মাধ্যমে পাওয়ার জন্য **আবশ্যিক**।',
+                'seeded-btn': 'বাস্তব জীবনের উদাহরণ',
+                'steps-h2': 'আপনার পেমেন্ট সুরক্ষিত করার জন্য ৩টি অফিসিয়াল পদক্ষেপ',
+                'step1-h3': 'আপনার আধার-সিডিং স্থিতি পরীক্ষা করুন',
+                'step1-p1': 'অফিসিয়াল পোর্টালে স্থিতি যাচাই করুন যাতে নিশ্চিত হয় আপনার বর্তমান অ্যাকাউন্ট এনপিসিআই ম্যাপারে মনোনীত।',
+                'step1-btn': 'অফিসিয়াল এনপিসিআই পোর্টালে স্থিতি পরীক্ষা করুন',
+                'step2-h3': "যদি স্থিতি 'সিডেড নয়' বা 'ভুল অ্যাকাউন্টের সাথে সংযুক্ত' হয়",
+                'step2-p1': 'অবিলম্বে ব্যবস্থা নেওয়া প্রয়োজন। আপনাকে আপনার নির্বাচিত ব্যাংক শাখায় সিডিং অনুরোধ জমা দিতে হবে।',
+                'step2-li1': 'আপনার ব্যাংক শাখায় যান: সেই ব্যাংকে যান যেখানে আপনার বৃত্তি অ্যাকাউন্ট রয়েছে।',
+                'step2-li1-span': 'আপনার ব্যাংক শাখায় যান:',
+                'step2-li2': "একটি সিডিং অনুরোধ জমা দিন: ব্যাংক কর্মকর্তাকে স্পষ্ট করে **'ডিবিটি-এর জন্য আমার আধার সিড করুন'** বলতে বলুন।",
+                'step2-li2-span': 'একটি সিডিং অনুরোধ জমা দিন:',
+                'step2-li3': "প্রয়োজনীয় কাগজপত্র: আপনার আধার কার্ড, পাসবুক, এবং ব্যাংকের সিডিং আবেদন ফর্ম।",
+                'step2-li3-span': 'প্রয়োজনীয় কাগজপত্র:',
+                'step3-h3': 'ফলো আপ এবং পুনঃ-যাচাই',
+                'step3-p1': 'অনুরোধ জমা দেওয়ার পর, ৫-৭ কার্যদিবস সময় দিন। আপনার ব্যাংকের সাথে ফলো আপ করুন এবং অফিসিয়াল পোর্টালে আপনার স্থিতি পুনরায় পরীক্ষা করুন।',
+                'step3-p2': "যখন পোর্টাল আপনার সঠিক অ্যাকাউন্টকে 'সিডেড' দেখায় তখনই নিশ্চিতকরণ সম্পন্ন হয়।",
+                'footer-h2': 'যোগাযোগের তথ্য ও ডিজিটাল অন্তর্ভুক্তি',
+                'footer-p1': 'এই বার্তাটি গ্রাম পঞ্চায়েত, স্কুল কমিটি এবং অভিভাবক-শিক্ষক সমিতির বৈঠকের মাধ্যমে প্রচার করা হচ্ছে যাতে বৃত্তি পেমেন্টে **শূন্য বিলম্ব** নিশ্চিত হয়।',
+                'footer-p2-span': 'নোডাল অফিসার, এসসিডি-ভি বিভাগ',
+                'footer-p3': 'এসসিডি-ভি বিভাগ, সামাজিক ন্যায় ও ক্ষমতায়ন মন্ত্রক দ্বারা বাস্তবায়িত | ভারত সরকারের উদ্যোগ।',
+                'status-message': 'আপনাকে অফিসিয়াল এনপিসিআই (ইউআইডিএআই) পোর্টালে পুনর্নির্দেশ করা হবে। দয়া করে আপনার আধার নম্বর এবং নিবন্ধিত মোবাইল ফোন প্রস্তুত রাখুন।',
+                'example-linked-title': 'উপমা: স্কুলের রোস্টার।',
+                'example-linked-content': "আপনার আধার হল স্কুলের সাধারণ ছাত্র রোস্টারে আপনার নাম থাকার মতো। তারা জানে আপনি আছেন, কিন্তু তারা জানে না আপনার নির্দিষ্ট বৃত্তি বিতরণ (ডিবিটি) কোথায় পাঠাতে হবে। এটি অসম্পূর্ণ!",
+                'example-seeded-title': 'উপমা: পোস্ট অফিস বক্স।',
+                'example-seeded-content': "আপনার আধার হল আপনার ব্যক্তিগত পোস্ট অফিস বক্স নম্বরের (এনপিসিআই ম্যাপার) মতো। যখন বৃত্তি পাঠানো হয়, তখন সিস্টেম জমার জন্য সঠিক বক্স (ব্যাংক অ্যাকাউন্ট) খুঁজে বের করতে এই নম্বরটি ব্যবহার করে। এটি সঠিক!",
+            }
+        };
+
+        /**
+         * Function to change the visible text content based on the selected language.
+         * @param {string} lang - 'en', 'hi', or 'bn'.
+         */
+        function changeLanguage(lang) {
+            const strings = translations[lang];
+
+            // Update simple IDs
+            for (const id in strings) {
+                const element = document.getElementById(id);
+                if (element) {
+                    // Handle special case for text with inner HTML (like bold tags)
+                    if (id === 'header-p' || id.includes('-p2') || id.includes('-li') || id.includes('footer-p1')) {
+                        let text = strings[id];
+
+                        // Use string replace for formatting bold text, converting them to <strong>
+                        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+                        element.innerHTML = text;
+                    } else if (id === 'header-h1' || id === 'header-h1-gradient') {
+                        // Skip these as they are handled together for gradient text
+                        continue;
+                    } else if (id.endsWith('-span')) {
+                        // Skip span elements inside list items, they are handled by the parent <li>
+                        continue;
+                    }
+                    else {
+                        element.textContent = strings[id];
+                    }
+                }
+            }
+
+            // Handle header elements (where the previous error occurred) with checks
+            const headerH1 = document.getElementById('header-h1');
+            const headerH1Gradient = document.getElementById('header-h1-gradient');
+
+            if (headerH1 && headerH1Gradient) {
+                headerH1.textContent = strings['header-h1'] + ' ';
+                headerH1Gradient.textContent = strings['header-h1-gradient'];
+            }
+
+            // Special handling for the list items that need dynamic span updates
+            const li1Span = document.getElementById('step2-li1-span');
+            if (li1Span) li1Span.textContent = strings['step2-li1-span'];
+
+            const li2Span = document.getElementById('step2-li2-span');
+            if (li2Span) li2Span.textContent = strings['step2-li2-span'];
+
+            const li3Span = document.getElementById('step2-li3-span');
+            if (li3Span) li3Span.textContent = strings['step2-li3-span'];
+
+            const footerSpan = document.getElementById('footer-p2-span');
+            if (footerSpan) footerSpan.textContent = strings['footer-p2-span'];
+
+            // Update active language button style globally
+            document.querySelectorAll('.lang-button').forEach(btn => btn.classList.remove('active'));
+
+            // Find ALL language buttons for the active language and apply the active class (since they appear in two places)
+            document.querySelectorAll(`.lang-button[onclick*="changeLanguage('${lang}')"]`).forEach(btn => btn.classList.add('active'));
+
+
+            // Hide the example message box when language changes
+            closeExampleMessage();
+        }
+
+
+        /**
+         * Function to close the example message box.
+         */
+        function closeExampleMessage() {
+            const messageBox = document.getElementById('exampleMessage');
+            messageBox.classList.remove('d-block', 'show', 'alert-success', 'alert-warning');
+            messageBox.classList.add('d-none');
+        }
+
+        /**
+         * Function to show the real-life example/analogy based on the card type.
+         * @param {string} type - 'linked' or 'seeded'
+         */
+        function showExample(type) {
+            const activeBtn = document.querySelector('.lang-button.active');
+            let currentLang = 'en';
+            if (activeBtn) {
+                const match = activeBtn.getAttribute('onclick').match(/'(en|hi|bn)'/);
+                if (match) {
+                    currentLang = match[1];
+                }
+            }
+            const strings = translations[currentLang];
+
+            const messageBox = document.getElementById('exampleMessage');
+            const title = document.getElementById('exampleTitle');
+            const content = document.getElementById('exampleContent');
+
+            // Reset classes and ensure it has the base alert styling
+            messageBox.classList.remove('d-none', 'alert-success', 'alert-danger', 'alert-warning');
+            messageBox.classList.add('alert', 'd-block', 'show'); // Add base alert class
+
+            // Set message box to use the Crypto Fever success/warning colors
+            if (type === 'linked') {
+                title.textContent = strings['example-linked-title'];
+                content.textContent = strings['example-linked-content'];
+                // Use Neon Gold for warning/attention
+                messageBox.style.backgroundColor = 'var(--neon-gold)';
+                messageBox.style.color = 'var(--dark-charcoal)';
+            } else if (type === 'seeded') {
+                title.textContent = strings['example-seeded-title'];
+                content.textContent = strings['example-seeded-content'];
+                // Use Rich Green for success/correct
+                messageBox.style.backgroundColor = 'var(--rich-green)';
+                messageBox.style.color = 'var(--dark-charcoal)';
+            }
+
+            // Scroll to the message box
+            messageBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+
+        /**
+         * Function to handle the check status button click.
+         * It shows a message box and redirects the user to the official UIDAI portal.
+         */
+        function checkStatus() {
+            const activeBtn = document.querySelector('.lang-button.active');
+            let currentLang = 'en';
+            if (activeBtn) {
+                const match = activeBtn.getAttribute('onclick').match(/'(en|hi|bn)'/);
+                if (match) {
+                    currentLang = match[1];
+                }
+            }
+            const strings = translations[currentLang];
+
+            const messageBox = document.getElementById('statusMessage');
+            // Update the message text to ensure it's in the current language
+            messageBox.textContent = strings['status-message'];
+
+            // Show the confirmation message 
+            messageBox.classList.remove('d-none');
+            messageBox.classList.add('d-block');
+
+            // The official URL for Aadhaar-Bank Linking Status Check (UIDAI/NPCI Mapper)
+            const officialUrl = 'https://portal.uidai.gov.in/bank-mapper/login.action';
+
+            // Allow the user to read the confirmation message before redirecting
+            setTimeout(() => {
+                // Open the official link in a new tab for security and user convenience
+                window.open(officialUrl, '_blank');
+            }, 1500);
+        }
+    </script>
+
+</body>
+
+</html>

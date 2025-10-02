@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBT Mission: The Core Idea</title>
+    <!-- Load Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS using the Crypto Fever Theme Palette -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        /* User-Defined Crypto Palette */
+        :root {
+            --dark-charcoal: #212121;     /* Primary Dark BG */
+            --rich-green: #00C853;        /* Success/Primary Action Color */
+            --neon-gold: #FFD700;         /* Highlight, Accent */
+            --slate-bg: #2b2b2b;          /* Card/Section Background */
+            --high-contrast-text: #FFFFFF; /* Pure White Text */
+            --light-text: #CCCCCC;        /* Secondary/Muted Text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-charcoal);
+            color: var(--high-contrast-text);
+        }
+
+        /* Utility classes for theme colors */
+        .bg-card { background-color: var(--slate-bg); }
+        .text-main-accent { color: var(--rich-green); }
+        .text-highlight { color: var(--neon-gold); }
+        .border-main-accent { border-color: var(--rich-green); }
+        .text-muted-light { color: var(--light-text); }
+        
+        /* Custom Shadow for the Card container */
+        .card-shadow {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--slate-bg);
+        }
+
+        /* Button for back/navigation */
+        .btn-back {
+            background-color: var(--rich-green);
+            color: var(--dark-charcoal);
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+        .btn-back:hover {
+            background-color: var(--neon-gold);
+        }
+        
+        /* Custom list style for the JAM trinity */
+        .trinity-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: var(--dark-charcoal);
+            transition: transform 0.2s;
+        }
+        .trinity-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+        .trinity-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Main Content Card -->
+        <div class="bg-card p-6 md:p-10 rounded-xl card-shadow">
+            
+            <!-- Navigation Button -->
+            <button onclick="history.back()" class="btn-back mb-6">
+                &larr; Back
+            </button>
+
+            <!-- Main Title -->
+            <header class="mb-8 pb-4 border-b border-main-accent">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-highlight mb-2">
+                    Direct Benefit Transfer (DBT) Mission
+                </h1>
+                <p class="text-xl font-medium text-main-accent">
+                    The Foundation for Transparent Government Payments
+                </p>
+                <p class="text-muted-light mt-2">
+                    DBT is the government's major reform initiative to restructure the distribution of subsidies and welfare schemes.
+                </p>
+            </header>
+
+            <!-- Core Problem & Solution -->
+            <section class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">
+                    <span class="text-main-accent">//</span> Eliminating Leakage
+                </h2>
+                <p class="text-muted-light mb-4">
+                    Before DBT, financial assistance often went through long chains of intermediaries. This resulted in delays, diversions, and funds not reaching the rightful beneficiaries. The core goal of DBT is to bypass this system by transferring funds directly from the Government of India to the beneficiary's **Aadhaar-seeded bank account**.
+                </p>
+            </section>
+
+            <!-- The JAM Trinity (The Pillars of DBT) -->
+            <section class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white">
+                    <span class="text-highlight">///</span> The JAM Trinity: Pillars of DBT
+                </h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    
+                    <!-- Pillar 1: Jan Dhan (Bank Accounts) -->
+                    <div class="trinity-item border-l-4 border-main-accent">
+                        <div class="trinity-icon text-main-accent mr-3">💰</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Jan Dhan (Bank Accounts)</h3>
+                            <p class="text-muted-light text-sm">Ensuring every eligible citizen has a bank account to receive the funds.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2: Aadhaar (Identity) -->
+                    <div class="trinity-item border-l-4 border-neon-gold">
+                        <div class="trinity-icon text-highlight mr-3">👤</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Aadhaar (Identity)</h3>
+                            <p class="text-muted-light text-sm">Providing a unique, verifiable identity for de-duplication and targeting beneficiaries.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3: Mobile (Connectivity) -->
+                    <div class="trinity-item border-l-4 border-main-accent">
+                        <div class="trinity-icon text-main-accent mr-3">📱</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Mobile (Connectivity)</h3>
+                            <p class="text-muted-light text-sm">Enabling instant transaction alerts, notifications, and paperless banking.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">
+                    <span class="text-main-accent">//</span> Key Benefits of DBT
+                </h2>
+                <ul class="list-disc list-inside space-y-3 text-muted-light pl-4">
+                    <li class="pl-2">
+                        <strong class="text-highlight">Targeting:</strong> Ensures money only goes to the **right beneficiary**, eliminating "ghost" accounts.
+                    </li>
+                    <li class="pl-2">
+                        <strong class="text-highlight">Speed:</strong> Reduces processing time, allowing funds to be delivered **instantly** in many cases.
+                    </li>
+                    <li class="pl-2">
+                        <strong class="text-highlight">Financial Inclusion:</strong> Encourages the opening and use of bank accounts, integrating citizens into the formal financial system.
+                    </li>
+                    <li class="pl-2">
+                        <strong class="text-highlight">Reduced Corruption:</strong> Direct transfer minimizes the scope for cash-based corruption and leakage.
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
